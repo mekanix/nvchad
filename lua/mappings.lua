@@ -8,6 +8,9 @@ local autocmd = vim.api.nvim_create_autocmd
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
+map("n", "]c", "<cmd>Gitsigns nav_hunk next<CR>", { desc = "Next Git change" })
+map("n", "[c", "<cmd>Gitsigns nav_hunk prev<CR>", { desc = "Previous Git change" })
+
 map("n", "<leader>fc", function()
   vim.g.codecompanion_full_width = vim.api.nvim_win_get_width(0) == 50
   vim.cmd("vertical resize " .. (vim.g.codecompanion_full_width and vim.o.columns or 50))
