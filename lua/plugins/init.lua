@@ -13,6 +13,17 @@ return {
       { "<leader>cs", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "Add selection to CodeCompanion chat" },
     },
     opts = {
+      adapters = {
+        acp = {
+          codex = function()
+            return require("codecompanion.adapters").extend("codex", {
+              env = {
+                CODEX_PATH = "/usr/local/bin/codex",
+              },
+            })
+          end,
+        },
+      },
       interactions = {
         chat = {
           adapter = "kimi_cli",

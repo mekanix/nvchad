@@ -8,6 +8,11 @@ local autocmd = vim.api.nvim_create_autocmd
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
+map("n", "<C-n>", function()
+  local root = vim.fs.root(0, ".git") or vim.fn.getcwd()
+  require("nvim-tree.api").tree.toggle { path = root }
+end, { desc = "Toggle file browser at repository root" })
+
 map("n", "]c", "<cmd>Gitsigns nav_hunk next<CR>", { desc = "Next Git change" })
 map("n", "[c", "<cmd>Gitsigns nav_hunk prev<CR>", { desc = "Previous Git change" })
 
