@@ -1,5 +1,34 @@
 return {
   {
+    "olimorris/codecompanion.nvim",
+    version = "^19.0.0",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+    cmd = { "CodeCompanion", "CodeCompanionActions", "CodeCompanionChat", "CodeCompanionCodeReview" },
+    keys = {
+      { "<leader>cc", "<cmd>CodeCompanionChat Toggle<cr>", mode = { "n", "v" }, desc = "Toggle CodeCompanion chat" },
+      { "<leader>ca", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "CodeCompanion actions" },
+      { "<leader>cs", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "Add selection to CodeCompanion chat" },
+    },
+    opts = {
+      interactions = {
+        chat = {
+          adapter = "kimi_cli",
+        },
+      },
+      display = {
+        chat = {
+          window = {
+            width = 50,
+          },
+        },
+      },
+    },
+  },
+
+  {
     "stevearc/conform.nvim",
     event = 'BufWritePre',
     opts = {
