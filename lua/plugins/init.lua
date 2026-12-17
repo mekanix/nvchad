@@ -33,8 +33,20 @@ return {
         chat = {
           window = {
             width = 50,
+            opts = {
+              winfixwidth = true,
+            },
           },
         },
+      },
+    },
+  },
+
+  {
+    "nvim-tree/nvim-tree.lua",
+    opts = {
+      view = {
+        preserve_window_proportions = true,
       },
     },
   },

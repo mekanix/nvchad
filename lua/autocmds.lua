@@ -1,15 +1,23 @@
 require "nvchad.autocmds"
 
-vim.api.nvim_create_autocmd("VimResized", {
-  callback = function()
-    for _, tabpage in ipairs(vim.api.nvim_list_tabpages()) do
-      for _, window in ipairs(vim.api.nvim_tabpage_list_wins(tabpage)) do
-        local buffer = vim.api.nvim_win_get_buf(window)
-        if vim.bo[buffer].filetype == "codecompanion" then
-          vim.api.nvim_win_set_width(window, vim.g.codecompanion_full_width and vim.o.columns or 50)
-        end
+local function resize_codecompanion_windows()
+  for _, tabpage in ipairs(vim.api.nvim_list_tabpages()) do
+    for _, window in ipairs(vim.api.nvim_tabpage_list_wins(tabpage)) do
+      local buffer = vim.api.nvim_win_get_buf(window)
+      if vim.bo[buffer].filetype == "codecompanion" then
+        vim.api.nvim_win_set_width(window, vim.g.codecompanion_full_width and vim.o.columns or 50)
       end
     end
+  end
+end
+
+vim.api.nvim_create_autocmd("VimResized", {
+  callback = resize_codecompanion_windows,
+})
+
+vim.api.nvim_create_autocmd("WinNew", {
+  callback = function()
+    vim.schedule(resize_codecompanion_windows)
   end,
 })
 
